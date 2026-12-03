@@ -180,5 +180,5 @@ debe seguir usándose con el perfil `demo`.
 | `SPRING_MAIL_HOST` (opcional) | Servidor SMTP real | vacío → correo simulado |
 
 - **Local:** PostgreSQL instalado, bases `convive` y `convive_test`, credenciales en `config-local.properties` (ver README).
-- **Pruebas:** perfil `test`, base `convive_test`, cada prueba se revierte. 103 pruebas JUnit 5 + Mockito.
+- **Pruebas:** perfil `test`, base `convive_test`, cada prueba se revierte. 114 pruebas JUnit 5 + Mockito.
 - **En línea:** Render, con el `Dockerfile` de la raíz y una base PostgreSQL de Render (ADR-001). Docker solo se usa para publicar.

@@ -141,7 +141,7 @@ usuario y contraseña), los avisos de paquetes y de PQRS se escriben en la conso
 
 Las pruebas de integración usan la base `convive_test` del PostgreSQL local (no la de desarrollo),
 y cada prueba se revierte al terminar. En Spring Tools: clic derecho en el proyecto → Run As → JUnit Test.
-Con Maven: `mvnw test`. Son 103 pruebas.
+Con Maven: `mvnw test`. Son 114 pruebas.
 
 ## Estructura
 
