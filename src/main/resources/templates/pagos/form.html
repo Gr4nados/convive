@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Registrar pago')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido contenido-estrecho">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/pagos}"><i class="bi bi-arrow-left"></i> Pagos</a></div>
+            <h1>Registrar pago</h1>
+            <p class="subtitulo" th:text="'Torre ' + ${unidad.torre} + ' · ' + ${unidad.numero} + ' — debe ' + ${fmt.pesos(deuda)}"></p>
+        </div>
+    </div>
+    <div class="card mb-3">
+        <div class="table-responsive"><table class="table mb-0">
+            <thead><tr><th>Concepto</th><th>Vence</th><th class="text-end">Saldo</th></tr></thead>
+            <tbody>
+            <tr th:each="i : ${interesesPendientes}"><td th:text="'Interés de mora · ' + ${fmt.mes(i.cuota.periodo)}"></td><td>-</td><td class="text-end cifra" th:text="${fmt.pesos(i.saldo)}"></td></tr>
+            <tr th:each="c : ${cuotasPendientes}"><td th:text="'Cuota de ' + ${fmt.mes(c.periodo)}"></td><td th:text="${fmt.fecha(c.vence)}"></td><td class="text-end cifra" th:text="${fmt.pesos(c.saldo)}"></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+    <form th:object="${pagoForm}" th:action="@{/pagos}" method="post" class="card formulario">
+        <input type="hidden" th:field="*{unidadId}">
+        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}">
+            <div th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="valor">Valor del pago (COP)</label>
+            <input class="form-control" id="valor" th:field="*{valor}" th:errorclass="is-invalid" inputmode="decimal">
+            <div class="invalid-feedback" th:errors="*{valor}"></div>
+            <div class="form-text">Se aplica primero a intereses y luego a las cuotas más antiguas. No puede superar la deuda.</div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Registrar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/pagos}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

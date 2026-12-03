@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Condonaciones')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Condonaciones</h1>
+            <p class="subtitulo">El Consejo puede perdonar los intereses de mora pendientes de una unidad. Las cuotas no se tocan.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <form th:object="${condonacionForm}" th:action="@{/condonaciones}" method="post" class="card formulario mb-4">
+        <div class="mb-3">
+            <label class="form-label" for="unidadId">Unidad con intereses pendientes</label>
+            <select class="form-select" id="unidadId" th:field="*{unidadId}" th:errorclass="is-invalid">
+                <option value="">Elige una unidad</option>
+                <option th:each="p : ${pendientes}" th:value="${p.unidad.id}"
+                        th:text="'Torre ' + ${p.unidad.torre} + ' · ' + ${p.unidad.numero} + ' — ' + ${fmt.pesos(p.valor)}"></option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{unidadId}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="motivo">Motivo (acta o decisión del Consejo)</label>
+            <textarea class="form-control" id="motivo" rows="3" th:field="*{motivo}" th:errorclass="is-invalid"></textarea>
+            <div class="invalid-feedback" th:errors="*{motivo}"></div>
+        </div>
+        <div class="d-flex gap-2"><button type="submit" class="btn btn-primary"><i class="bi bi-patch-check"></i> Aprobar condonación</button></div>
+    </form>
+    <div class="card"><div class="card-header">Últimas condonaciones</div><div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Fecha</th><th>Unidad</th><th class="text-end">Valor</th><th>Motivo</th><th>Aprobó</th></tr></thead>
+            <tbody>
+            <tr th:each="c : ${historial}">
+                <td th:text="${fmt.fechaHora(c.fecha)}"></td>
+                <td th:text="'Torre ' + ${c.unidad.torre} + ' · ' + ${c.unidad.numero}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(c.valor)}"></td>
+                <td th:text="${c.motivo}"></td>
+                <td th:text="${c.aprobadaPor}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(historial)}"><td colspan="5"><div class="vacio"><i class="bi bi-patch-check"></i>Aún no hay condonaciones.</div></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+</main>
+</body>
+</html>

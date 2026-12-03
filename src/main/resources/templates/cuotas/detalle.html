@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Cuotas del mes')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/cuotas}"><i class="bi bi-arrow-left"></i> Cuotas</a></div>
+            <h1 th:text="'Cuotas de ' + ${fmt.mes(generacion.periodo)}">Cuotas</h1>
+            <p class="subtitulo" th:text="'Presupuesto ' + ${fmt.pesos(generacion.presupuesto)} + ' · total cobrado ' + ${fmt.pesos(total)}"></p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="alert alert-warning" th:if="${aviso}"><i class="bi bi-info-circle-fill"></i><span th:text="${aviso}"></span></div>
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Unidad</th><th class="text-end">Valor</th><th class="text-end">Saldo</th><th>Vence</th><th>Estado</th></tr></thead>
+            <tbody>
+            <tr th:each="c : ${cuotas}">
+                <td class="fw-medium" th:text="'Torre ' + ${c.unidad.torre} + ' · ' + ${c.unidad.numero}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(c.valor)}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(c.saldo)}"></td>
+                <td th:text="${fmt.fecha(c.vence)}"></td>
+                <td>
+                    <span class="estado ok" th:if="${c.estaPagada()}">Pagada</span>
+                    <span class="estado peligro" th:if="${c.estaVencida(hoy)}">Vencida</span>
+                    <span class="estado aviso" th:if="${!c.estaPagada() and !c.estaVencida(hoy)}">Pendiente</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Pase de visitante')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido contenido-estrecho">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/visitantes}"><i class="bi bi-arrow-left"></i> Visitantes</a></div>
+            <h1>Pase de visitante</h1>
+            <p class="subtitulo">Muestra este código en portería.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card formulario text-center">
+        <img th:src="@{/visitantes/{id}/qr.png(id=${pase.id})}" alt="Código QR del pase" width="280" height="280" class="mx-auto mb-3">
+        <h2 class="h5" th:text="${pase.visitante}"></h2>
+        <p th:text="'Torre ' + ${pase.unidad.torre} + ' · ' + ${pase.unidad.numero} + ' · ' + ${fmt.fecha(pase.fechaVisita)}"></p>
+        <p class="subtitulo">Código: <code th:text="${pase.codigo}"></code></p>
+        <p><span class="estado ok" th:if="${pase.estaUsado()}">Ingresó el <span th:text="${fmt.fechaHora(pase.ingresoEn)}"></span></span>
+           <span class="estado peligro" th:if="${!pase.estaUsado() and pase.fechaVisita.isBefore(hoy)}">Vencido</span>
+           <span class="estado info" th:if="${!pase.estaUsado() and !pase.fechaVisita.isBefore(hoy)}">Vigente</span></p>
+    </div>
+</main>
+</body>
+</html>

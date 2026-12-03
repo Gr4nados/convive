@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Inicio')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Hola, <span th:text="${usuarioActual.nombre}">usuario</span></h1>
+            <p class="subtitulo">Estas son las opciones de tu rol: <strong th:text="${usuarioActual.rol.etiqueta}">Rol</strong>.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="row g-3 mb-4" th:if="${saldoCartera != null}">
+        <div class="col-md-6"><div class="card resumen">
+            <div class="icono aviso"><i class="bi bi-wallet2"></i></div>
+            <div><div class="valor" th:text="${fmt.pesos(saldoCartera)}">$ 0,00</div><div class="etiqueta">Saldo pendiente de cobro</div></div>
+        </div></div>
+        <div class="col-md-6"><div class="card resumen">
+            <div class="icono" th:classappend="${cuotasVencidas > 0} ? 'peligro' : 'ok'"><i class="bi bi-exclamation-diamond"></i></div>
+            <div><div class="valor" th:text="${cuotasVencidas}">0</div><div class="etiqueta">Cuotas vencidas</div></div>
+        </div></div>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-4" th:each="opcion : ${menu}">
+            <a class="tarjeta-menu" th:href="@{${opcion.url()}}">
+                <div class="card"><div class="card-body">
+                    <div class="icono"><i class="bi" th:classappend="'bi-' + ${opcion.icono()}"></i></div>
+                    <h2 th:text="${opcion.texto()}">Opción</h2>
+                </div></div>
+            </a>
+        </div>
+    </div>
+    <div class="vacio" th:if="${#lists.isEmpty(menu)}"><i class="bi bi-grid"></i>Tu rol no tiene opciones disponibles todavía.</div>
+</main>
+</body>
+</html>

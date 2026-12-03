@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Acceso denegado')}"></head>
+<body>
+<main class="pagina-centrada">
+    <div style="max-width: 460px;">
+        <i class="bi bi-shield-lock icono-grande"></i>
+        <h1 class="h3 mt-2">Acceso denegado</h1>
+        <p class="text-muted">Tu rol no tiene permiso para hacer esto. El intento quedó registrado en la auditoría.</p>
+        <a class="btn btn-primary" th:href="@{/}"><i class="bi bi-arrow-left"></i> Volver al inicio</a>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Gestión de PQRS')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Gestión de PQRS</h1>
+            <p class="subtitulo"><span th:text="${sinResponder} + ' sin responder'"></span></p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card"><div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Número</th><th>Solicitante</th><th>Tipo y asunto</th><th>Estado / respuesta</th></tr></thead>
+            <tbody>
+            <tr th:each="s : ${solicitudes}">
+                <td class="fw-medium" th:text="${s.numeroTexto}"></td>
+                <td><span th:text="${s.usuario.nombre}"></span><br><small th:text="${fmt.fechaHora(s.creadaEn)}"></small></td>
+                <td><strong th:text="${s.tipo.etiqueta}"></strong>: <span th:text="${s.asunto}"></span><br><small th:text="${s.descripcion}"></small></td>
+                <td>
+                    <div th:if="${s.estaResuelta()}"><span class="estado ok">Resuelta</span><br><small th:text="${s.respuesta}"></small></div>
+                    <form th:if="${!s.estaResuelta() and puedeResponder}" th:action="@{/gestion-pqrs/{id}/responder(id=${s.id})}" method="post">
+                        <textarea class="form-control form-control-sm mb-2" name="respuesta" rows="2" placeholder="Respuesta" required></textarea>
+                        <button type="submit" class="btn btn-sm btn-primary">Responder</button>
+                    </form>
+                    <span class="estado aviso" th:unless="${s.estaResuelta()}">Radicada</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(solicitudes)}"><td colspan="4"><div class="vacio"><i class="bi bi-inbox"></i>No hay solicitudes.</div></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+</main>
+</body>
+</html>

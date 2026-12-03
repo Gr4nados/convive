@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('PQRS')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Mis PQRS</h1>
+            <p class="subtitulo">Peticiones, quejas, reclamos y sugerencias que has radicado.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="mb-3"><a class="btn btn-primary" th:href="@{/pqrs/nueva}"><i class="bi bi-plus-lg"></i> Nueva solicitud</a></div>
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Número</th><th>Tipo</th><th>Asunto</th><th>Fecha</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="s : ${solicitudes}">
+                <td class="fw-medium" th:text="${s.numeroTexto}"></td>
+                <td th:text="${s.tipo.etiqueta}"></td>
+                <td th:text="${s.asunto}"></td>
+                <td th:text="${fmt.fechaHora(s.creadaEn)}"></td>
+                <td><span class="estado ok" th:if="${s.estaResuelta()}">Resuelta</span><span class="estado aviso" th:unless="${s.estaResuelta()}">Radicada</span></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/pqrs/{id}(id=${s.id})}">Ver</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(solicitudes)}"><td colspan="6"><div class="vacio"><i class="bi bi-chat-left-text"></i>Aún no has radicado solicitudes.</div></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Unidad')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/unidades}"><i class="bi bi-arrow-left"></i> Unidades</a></div>
+            <h1>Torre <span th:text="${unidad.torre}">1</span> · Unidad <span th:text="${unidad.numero}">101</span></h1>
+            <p class="subtitulo">
+                Coeficiente
+                <strong th:text="${#numbers.formatDecimal(unidad.coeficiente, 1, 'POINT', 4, 'COMMA')} + ' %'">1,2500 %</strong>
+                <span class="estado ok ms-2" th:if="${unidad.activa}">Activa</span>
+                <span class="estado neutro ms-2" th:unless="${unidad.activa}">Inactiva</span>
+                <span class="estado aviso ms-2" th:unless="${tienePropietario}">Sin propietario: no se le pueden generar cuotas</span>
+            </p>
+        </div>
+        <div class="d-flex gap-2 tabla-acciones">
+            <a class="btn btn-outline-secondary btn-sm" th:href="@{/unidades/{id}/editar(id=${unidad.id})}"><i class="bi bi-pencil"></i> Editar</a>
+            <form th:action="@{/unidades/{id}/estado(id=${unidad.id})}" method="post">
+                <input type="hidden" name="activa" th:value="${!unidad.activa}">
+                <button type="submit" class="btn btn-sm"
+                        th:classappend="${unidad.activa} ? 'btn-outline-danger' : 'btn-outline-success'"
+                        th:text="${unidad.activa} ? 'Desactivar' : 'Activar'">Desactivar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header">Propietarios y residentes</div>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Persona</th><th>Vínculo</th><th>Desde</th><th>Hasta</th><th></th></tr></thead>
+                        <tbody>
+                        <tr th:each="v : ${vinculos}">
+                            <td class="fw-medium" th:text="${v.usuario.nombre}">Nombre</td>
+                            <td th:text="${v.tipo.etiqueta}">Propietario</td>
+                            <td th:text="${#temporals.format(v.desde, 'dd/MM/yyyy')}">01/01/2026</td>
+                            <td>
+                                <span th:if="${v.hasta != null}" th:text="${#temporals.format(v.hasta, 'dd/MM/yyyy')}">fin</span>
+                                <span class="estado ok" th:if="${v.hasta == null}">Vigente</span>
+                            </td>
+                            <td class="text-end tabla-acciones">
+                                <form th:action="@{/unidades/{id}/vinculos/{vid}/finalizar(id=${unidad.id}, vid=${v.id})}"
+                                      method="post" th:if="${v.hasta == null}">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Finalizar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(vinculos)}"><td colspan="5">
+                            <div class="vacio"><i class="bi bi-people"></i>Esta unidad aún no tiene personas asociadas. Usa el formulario para asociar la primera.</div>
+                        </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <form class="card formulario" th:object="${vinculoForm}"
+                  th:action="@{/unidades/{id}/vinculos(id=${unidad.id})}" method="post">
+                <h2 class="h6 mb-3">Asociar una persona</h2>
+                <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+                    <div th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="usuarioId">Persona</label>
+                    <select class="form-select" id="usuarioId" th:field="*{usuarioId}" th:errorclass="is-invalid">
+                        <option value="">Elige una persona</option>
+                        <option th:each="c : ${candidatos}" th:value="${c.id}"
+                                th:text="${c.nombre} + ' (' + ${c.rol.etiqueta} + ')'">Persona</option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{usuarioId}"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="tipo">Vínculo</label>
+                    <select class="form-select" id="tipo" th:field="*{tipo}" th:errorclass="is-invalid">
+                        <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta}">Tipo</option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{tipo}"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="desde">Desde</label>
+                    <input type="date" class="form-control" id="desde" th:field="*{desde}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{desde}"></div>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-link-45deg"></i> Asociar</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

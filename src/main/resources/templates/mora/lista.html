@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Mora')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Mora</h1>
+            <p class="subtitulo">Intereses pendientes por unidad. El cálculo corre solo cada noche.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="resumen mb-4">
+        <i class="bi bi-percent icono"></i>
+        <div><div class="subtitulo">Tasa mensual vigente</div><strong th:text="${tasa} + ' %'"></strong></div>
+        <div><div class="subtitulo">Intereses pendientes</div><strong th:text="${fmt.pesos(total)}"></strong></div>
+        <form th:action="@{/mora/calcular}" method="post" class="ms-auto">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-arrow-repeat"></i> Calcular mora de hoy</button>
+        </form>
+    </div>
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Unidad</th><th class="text-end">Días con interés</th><th class="text-end">Intereses pendientes</th></tr></thead>
+            <tbody>
+            <tr th:each="f : ${filas}">
+                <td class="fw-medium" th:text="'Torre ' + ${f.unidad.torre} + ' · ' + ${f.unidad.numero}"></td>
+                <td class="text-end" th:text="${f.dias}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(f.pendiente)}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(filas)}"><td colspan="3"><div class="vacio"><i class="bi bi-emoji-smile"></i>No hay intereses de mora pendientes.</div></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+</main>
+</body>
+</html>

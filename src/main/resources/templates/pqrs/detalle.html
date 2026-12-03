@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Solicitud')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido contenido-estrecho">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/pqrs}"><i class="bi bi-arrow-left"></i> PQRS</a></div>
+            <h1>Solicitud</h1>
+            <p class="subtitulo">Detalle y respuesta de la administración.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card formulario">
+        <dl class="datos">
+            <dt>Número</dt><dd th:text="${solicitud.numeroTexto}"></dd>
+            <dt>Tipo</dt><dd th:text="${solicitud.tipo.etiqueta}"></dd>
+            <dt>Asunto</dt><dd th:text="${solicitud.asunto}"></dd>
+            <dt>Radicada</dt><dd th:text="${fmt.fechaHora(solicitud.creadaEn)}"></dd>
+            <dt>Descripción</dt><dd th:text="${solicitud.descripcion}"></dd>
+            <dt>Estado</dt><dd><span class="estado ok" th:if="${solicitud.estaResuelta()}">Resuelta</span><span class="estado aviso" th:unless="${solicitud.estaResuelta()}">Radicada</span></dd>
+        </dl>
+        <div class="alert alert-info" th:if="${solicitud.estaResuelta()}">
+            <strong>Respuesta (<span th:text="${fmt.fechaHora(solicitud.respondidaEn)}"></span>):</strong><br>
+            <span th:text="${solicitud.respuesta}"></span>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Zona común')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido contenido-estrecho">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/zonas}"><i class="bi bi-arrow-left"></i> Zonas comunes</a></div>
+            <h1 th:text="${zonaId == null} ? 'Nueva zona común' : 'Editar zona común'">Zona común</h1>
+            <p class="subtitulo">Horario, aforo, duración máxima y tarifa opcional.</p>
+        </div>
+    </div>
+    <form th:object="${zonaForm}"
+          th:action="${zonaId == null} ? @{/zonas} : @{/zonas/{id}(id=${zonaId})}" method="post"
+          class="card formulario">
+        <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <div th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input class="form-control" id="nombre" th:field="*{nombre}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{nombre}"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="horaApertura">Hora de apertura</label>
+                <input type="time" class="form-control" id="horaApertura" th:field="*{horaApertura}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{horaApertura}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="horaCierre">Hora de cierre</label>
+                <input type="time" class="form-control" id="horaCierre" th:field="*{horaCierre}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{horaCierre}"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="aforo">Aforo (personas)</label>
+                <input type="number" min="1" class="form-control" id="aforo" th:field="*{aforo}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{aforo}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="duracionMaximaMin">Duración máxima de la reserva (min)</label>
+                <input type="number" min="1" class="form-control" id="duracionMaximaMin" th:field="*{duracionMaximaMin}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{duracionMaximaMin}"></div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="tarifa">Tarifa por reserva (opcional)</label>
+            <input class="form-control" id="tarifa" th:field="*{tarifa}" th:errorclass="is-invalid" inputmode="decimal" placeholder="Vacío si no tiene costo">
+            <div class="invalid-feedback" th:errors="*{tarifa}"></div>
+            <div class="form-text">Usa punto decimal. Déjala vacía si la zona no tiene costo.</div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Guardar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/zonas}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

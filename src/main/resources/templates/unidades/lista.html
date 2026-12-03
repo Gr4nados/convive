@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Unidades')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Unidades</h1>
+            <p class="subtitulo">Apartamentos y casas del conjunto, con su coeficiente de copropiedad.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/unidades/nueva}"
+           th:if="${usuarioActual != null and usuarioActual.rol.name() == 'ADMINISTRADOR'}"><i class="bi bi-plus-lg"></i> Nueva unidad</a>
+    </div>
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr>
+                <th>Torre</th><th>Número</th><th class="text-end">Coeficiente (%)</th>
+                <th>Propietarios</th><th>Estado</th><th></th>
+            </tr></thead>
+            <tbody>
+            <tr th:each="fila : ${filas}">
+                <td class="fw-medium" th:text="${fila.unidad().torre}">1</td>
+                <td class="fw-medium" th:text="${fila.unidad().numero}">101</td>
+                <td class="text-end cifra" th:text="${#numbers.formatDecimal(fila.unidad().coeficiente, 1, 'POINT', 4, 'COMMA')}">1,2500</td>
+                <td>
+                    <span th:each="nombre, it : ${fila.propietarios()}"
+                          th:text="${nombre} + (${it.last} ? '' : ', ')">Nombre</span>
+                    <span class="estado aviso" th:if="${fila.sinPropietario()}">Sin propietario</span>
+                </td>
+                <td>
+                    <span class="estado ok" th:if="${fila.unidad().activa}">Activa</span>
+                    <span class="estado neutro" th:unless="${fila.unidad().activa}">Inactiva</span>
+                </td>
+                <td class="text-end">
+                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/unidades/{id}(id=${fila.unidad().id})}"
+                       th:if="${usuarioActual != null and usuarioActual.rol.name() == 'ADMINISTRADOR'}">Ver y editar</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(filas)}"><td colspan="6">
+                <div class="vacio"><i class="bi bi-buildings"></i>Aún no hay unidades registradas.</div>
+            </td></tr>
+            </tbody>
+        </table>
+    </div></div>
+</main>
+</body>
+</html>

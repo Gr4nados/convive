@@ -1,0 +1,15 @@
+# Lo que no necesita la imagen de Docker (y los secretos locales, que nunca deben entrar)
+target/
+.git/
+.settings/
+.classpath
+.project
+.factorypath
+.idea/
+.vscode/
+docs/
+config-local.properties
+.env
+.env.*
+*.log
+HELP.md

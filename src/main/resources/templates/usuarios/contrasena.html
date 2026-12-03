@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Restablecer contraseña')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido contenido-estrecho">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/usuarios}"><i class="bi bi-arrow-left"></i> Usuarios</a></div>
+            <h1>Restablecer contraseña</h1>
+            <p class="subtitulo" th:text="${usuario.nombre} + ' · ' + ${usuario.correo}">Usuario</p>
+        </div>
+    </div>
+    <form th:object="${contrasenaForm}" th:action="@{/usuarios/{id}/contrasena(id=${usuario.id})}" method="post" class="card formulario">
+        <div class="alert alert-info"><i class="bi bi-info-circle-fill"></i>
+            <span>Asigna una contraseña temporal y entrégasela a la persona por un medio seguro. También se levanta el bloqueo de la cuenta.</span></div>
+        <div class="mb-3">
+            <label class="form-label" for="contrasena">Nueva contraseña</label>
+            <input type="password" class="form-control" id="contrasena" th:field="*{contrasena}" th:errorclass="is-invalid" autocomplete="new-password">
+            <div class="form-text">Mínimo 8 caracteres, con letras y números.</div>
+            <div class="invalid-feedback" th:errors="*{contrasena}"></div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-key"></i> Restablecer</button>
+            <a class="btn btn-outline-secondary" th:href="@{/usuarios}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Nueva PQRS')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido contenido-estrecho">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/pqrs}"><i class="bi bi-arrow-left"></i> PQRS</a></div>
+            <h1>Nueva solicitud</h1>
+            <p class="subtitulo">Cuéntanos qué necesitas; la administración te responderá por correo.</p>
+        </div>
+    </div>
+    <form th:object="${pqrsForm}" th:action="@{/pqrs}" method="post" class="card formulario">
+        <div class="mb-3">
+            <label class="form-label" for="tipo">Tipo</label>
+            <select class="form-select" id="tipo" th:field="*{tipo}" th:errorclass="is-invalid">
+                <option value="">Elige un tipo</option>
+                <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta}"></option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{tipo}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="asunto">Asunto</label>
+            <input class="form-control" id="asunto" th:field="*{asunto}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{asunto}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="descripcion">Descripción</label>
+            <textarea class="form-control" id="descripcion" rows="5" th:field="*{descripcion}" th:errorclass="is-invalid"></textarea>
+            <div class="invalid-feedback" th:errors="*{descripcion}"></div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i> Radicar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/pqrs}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

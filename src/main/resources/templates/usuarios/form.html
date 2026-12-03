@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Usuario')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido contenido-estrecho">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/usuarios}"><i class="bi bi-arrow-left"></i> Usuarios</a></div>
+            <h1 th:text="${usuarioId == null} ? 'Nuevo usuario' : 'Editar usuario'">Usuario</h1>
+            <p class="subtitulo">Cada usuario tiene exactamente un rol.</p>
+        </div>
+    </div>
+    <form th:object="${usuarioForm}"
+          th:action="${usuarioId == null} ? @{/usuarios} : @{/usuarios/{id}(id=${usuarioId})}" method="post"
+          class="card formulario">
+        <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <div th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input class="form-control" id="nombre" th:field="*{nombre}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{nombre}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="correo">Correo</label>
+            <input type="email" class="form-control" id="correo" th:field="*{correo}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{correo}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="rol">Rol</label>
+            <select class="form-select" id="rol" th:field="*{rol}" th:errorclass="is-invalid">
+                <option value="">Elige un rol</option>
+                <option th:each="r : ${roles}" th:value="${r}" th:text="${r.etiqueta}">Rol</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{rol}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="contrasena">
+                <span th:text="${usuarioId == null} ? 'Contraseña' : 'Nueva contraseña (opcional)'">Contraseña</span>
+            </label>
+            <input type="password" class="form-control" id="contrasena" th:field="*{contrasena}"
+                   th:errorclass="is-invalid" autocomplete="new-password">
+            <div class="invalid-feedback" th:errors="*{contrasena}"></div>
+            <div class="form-text">Mínimo 8 caracteres, con letras y números.
+                <span th:if="${usuarioId != null}">Si la dejas vacía se conserva la actual.</span></div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Guardar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/usuarios}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

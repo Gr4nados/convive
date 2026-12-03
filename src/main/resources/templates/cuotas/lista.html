@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Cuotas')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Cuotas de administración</h1>
+            <p class="subtitulo">Genera las cuotas de cada mes según el coeficiente de cada unidad.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="alert alert-warning" th:if="${aviso}"><i class="bi bi-info-circle-fill"></i><span th:text="${aviso}"></span></div>
+    <form th:object="${generarForm}" th:action="@{/cuotas}" method="post" class="card formulario mb-4">
+        <h2 class="h6 mb-3">Generar cuotas de un mes</h2>
+        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}">
+            <div th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label" for="periodo">Mes</label>
+                <input type="month" class="form-control" id="periodo" th:field="*{periodo}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{periodo}"></div>
+            </div>
+            <div class="col-md-5 mb-3">
+                <label class="form-label" for="presupuesto">Presupuesto mensual (COP)</label>
+                <input class="form-control" id="presupuesto" th:field="*{presupuesto}" th:errorclass="is-invalid"
+                       inputmode="decimal" placeholder="10000000">
+                <div class="invalid-feedback" th:errors="*{presupuesto}"></div>
+            </div>
+            <div class="col-md-3 mb-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-receipt"></i> Generar</button>
+            </div>
+        </div>
+        <div class="form-text">Cuota = presupuesto × coeficiente / 100, a pesos enteros. Vence el día 10 del mes.</div>
+    </form>
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Mes</th><th class="text-end">Presupuesto</th><th class="text-end">Cuotas</th><th class="text-end">Total cobrado</th><th>Generada por</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="f : ${filas}">
+                <td class="fw-medium" th:text="${fmt.mes(f.generacion.periodo)}">Noviembre de 2026</td>
+                <td class="text-end cifra" th:text="${fmt.pesos(f.generacion.presupuesto)}"></td>
+                <td class="text-end" th:text="${f.cantidad}">0</td>
+                <td class="text-end cifra" th:text="${fmt.pesos(f.total)}"></td>
+                <td th:text="${f.generacion.generadaPor}"></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/cuotas/{id}(id=${f.generacion.id})}">Ver</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(filas)}"><td colspan="6">
+                <div class="vacio"><i class="bi bi-receipt"></i>Aún no se han generado cuotas.</div>
+            </td></tr>
+            </tbody>
+        </table>
+    </div></div>
+</main>
+</body>
+</html>

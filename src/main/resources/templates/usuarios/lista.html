@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Usuarios')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Usuarios</h1>
+            <p class="subtitulo">Quién usa el sistema y con qué rol.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/usuarios/nuevo}"><i class="bi bi-plus-lg"></i> Nuevo usuario</a>
+    </div>
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr>
+                <th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th class="text-end">Acciones</th>
+            </tr></thead>
+            <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td class="fw-medium" th:text="${u.nombre}">Nombre</td>
+                <td th:text="${u.correo}">correo</td>
+                <td th:text="${u.rol.etiqueta}">Rol</td>
+                <td>
+                    <span class="estado ok" th:if="${u.activo}">Activo</span>
+                    <span class="estado neutro" th:unless="${u.activo}">Desactivado</span>
+                    <span class="estado peligro" th:if="${u.estaBloqueado(ahora)}">Bloqueado</span>
+                </td>
+                <td class="text-end tabla-acciones">
+                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/usuarios/{id}/editar(id=${u.id})}">Editar</a>
+                    <form th:if="${u.estaBloqueado(ahora) or u.intentosFallidos > 0}" th:action="@{/usuarios/{id}/desbloquear(id=${u.id})}" method="post">
+                        <button type="submit" class="btn btn-outline-primary btn-sm"><i class="bi bi-unlock"></i> Desbloquear</button>
+                    </form>
+                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/usuarios/{id}/contrasena(id=${u.id})}"><i class="bi bi-key"></i> Contraseña</a>
+                    <form th:action="@{/usuarios/{id}/estado(id=${u.id})}" method="post">
+                        <input type="hidden" name="activo" th:value="${!u.activo}">
+                        <button type="submit" class="btn btn-sm"
+                                th:classappend="${u.activo} ? 'btn-outline-danger' : 'btn-outline-success'"
+                                th:text="${u.activo} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div></div>
+</main>
+</body>
+</html>

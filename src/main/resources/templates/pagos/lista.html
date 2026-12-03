@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Pagos')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Pagos</h1>
+            <p class="subtitulo">Unidades con saldo pendiente y últimos pagos registrados.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card mb-4">
+        <div class="card-header">Unidades con deuda</div>
+        <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Unidad</th><th class="text-end">Saldo</th><th class="text-end">Cuotas vencidas</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="d : ${deudas}">
+                <td class="fw-medium" th:text="'Torre ' + ${d.unidad.torre} + ' · ' + ${d.unidad.numero}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(d.saldo)}"></td>
+                <td class="text-end"><span class="estado peligro" th:if="${d.cuotasVencidas > 0}" th:text="${d.cuotasVencidas}"></span>
+                    <span class="estado ok" th:if="${d.cuotasVencidas == 0}">Al día</span></td>
+                <td class="text-end"><a class="btn btn-sm btn-primary" th:href="@{/pagos/nuevo(unidadId=${d.unidad.id})}"><i class="bi bi-cash-coin"></i> Registrar pago</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(deudas)}"><td colspan="4">
+                <div class="vacio"><i class="bi bi-emoji-smile"></i>Ninguna unidad tiene saldo pendiente.</div>
+            </td></tr>
+            </tbody>
+        </table></div>
+    </div>
+    <div class="card">
+        <div class="card-header">Últimos pagos</div>
+        <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Recibo</th><th>Unidad</th><th>Fecha</th><th class="text-end">Valor</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${pagos}">
+                <td class="fw-medium" th:text="${p.reciboTexto}"></td>
+                <td th:text="'Torre ' + ${p.unidad.torre} + ' · ' + ${p.unidad.numero}"></td>
+                <td th:text="${fmt.fechaHora(p.fecha)}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(p.valor)}"></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/pagos/{id}(id=${p.id})}">Ver</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(pagos)}"><td colspan="5"><div class="vacio"><i class="bi bi-cash-coin"></i>Aún no hay pagos.</div></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+</main>
+</body>
+</html>

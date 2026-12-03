@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Auditoría')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Auditoría</h1>
+            <p class="subtitulo">Bitácora de acciones del sistema. Solo consulta; se muestran los últimos registros.</p>
+        </div>
+    </div>
+    <form th:action="@{/auditoria}" method="get" class="card formulario mb-4">
+        <div class="row">
+            <div class="col-md-3 mb-3"><label class="form-label" for="usuario">Usuario</label>
+                <input class="form-control" id="usuario" name="usuario" th:value="${usuario}" placeholder="correo"></div>
+            <div class="col-md-3 mb-3"><label class="form-label" for="accion">Acción</label>
+                <input class="form-control" id="accion" name="accion" th:value="${accion}" placeholder="PAGO_REGISTRADO"></div>
+            <div class="col-md-3 mb-3"><label class="form-label" for="desde">Desde</label>
+                <input type="date" class="form-control" id="desde" name="desde" th:value="${desde}"></div>
+            <div class="col-md-3 mb-3"><label class="form-label" for="hasta">Hasta</label>
+                <input type="date" class="form-control" id="hasta" name="hasta" th:value="${hasta}"></div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Filtrar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/auditoria}">Limpiar</a>
+        </div>
+    </form>
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${registros}">
+                <td th:text="${fmt.fechaHora(r.fecha)}"></td>
+                <td th:text="${r.usuarioCorreo}"></td>
+                <td><span class="estado neutro" th:text="${r.accion}"></span></td>
+                <td th:text="${r.detalle}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(registros)}"><td colspan="4"><div class="vacio"><i class="bi bi-journal-text"></i>No hay registros con esos filtros.</div></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+</main>
+</body>
+</html>

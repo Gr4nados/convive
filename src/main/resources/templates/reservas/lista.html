@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Reservas')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Reservas</h1>
+            <p class="subtitulo">Reserva zonas comunes para tus unidades y descarga tus comprobantes.</p>
+        </div>
+        <a class="btn btn-primary" th:if="${puedeReservar}" th:href="@{/reservas/nueva}"><i class="bi bi-plus-lg"></i> Nueva reserva</a>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Código</th><th>Zona</th><th>Unidad</th><th>Fecha</th><th>Horario</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${reservas}">
+                <td class="fw-medium" th:text="${r.codigo}"></td>
+                <td th:text="${r.zona.nombre}"></td>
+                <td th:text="'Torre ' + ${r.unidad.torre} + ' · ' + ${r.unidad.numero}"></td>
+                <td th:text="${fmt.fecha(r.fecha)}"></td>
+                <td th:text="${fmt.hora(r.horaInicio)} + ' - ' + ${fmt.hora(r.horaFin)}"></td>
+                <td><span class="estado" th:classappend="${r.estaConfirmada()} ? 'ok' : 'neutro'" th:text="${r.estado.etiqueta}"></span></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/reservas/{id}(id=${r.id})}">Ver</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(reservas)}"><td colspan="7">
+                <div class="vacio"><i class="bi bi-calendar-check"></i>Todavía no tienes reservas.</div>
+            </td></tr>
+            </tbody>
+        </table>
+    </div></div>
+</main>
+</body>
+</html>

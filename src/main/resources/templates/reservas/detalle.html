@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Reserva')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido contenido-estrecho">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/reservas}"><i class="bi bi-arrow-left"></i> Reservas</a></div>
+            <h1 th:text="'Reserva ' + ${reserva.codigo}">Reserva</h1>
+        </div>
+        <span class="estado" th:classappend="${reserva.estaConfirmada()} ? 'ok' : 'neutro'" th:text="${reserva.estado.etiqueta}"></span>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card formulario mb-3">
+        <dl class="datos mb-0">
+            <div><dt>Zona</dt><dd th:text="${reserva.zona.nombre}"></dd></div>
+            <div><dt>Unidad</dt><dd th:text="'Torre ' + ${reserva.unidad.torre} + ' · ' + ${reserva.unidad.numero}"></dd></div>
+            <div><dt>Fecha</dt><dd th:text="${fmt.fecha(reserva.fecha)}"></dd></div>
+            <div><dt>Horario</dt><dd th:text="${fmt.hora(reserva.horaInicio)} + ' a ' + ${fmt.hora(reserva.horaFin)}"></dd></div>
+            <div><dt>Tarifa</dt><dd th:text="${reserva.tarifa == null} ? 'Sin costo' : ${fmt.pesos(reserva.tarifa)}"></dd></div>
+            <div><dt>Reservada por</dt><dd th:text="${reserva.reservadaPor}"></dd></div>
+            <div th:if="${reserva.canceladaEn != null}"><dt>Cancelada el</dt><dd th:text="${fmt.fechaHora(reserva.canceladaEn)}"></dd></div>
+        </dl>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary" th:if="${reserva.estaConfirmada()}" th:href="@{/reservas/{id}/comprobante(id=${reserva.id})}" target="_blank"><i class="bi bi-file-earmark-pdf"></i> Comprobante</a>
+        <a class="btn btn-primary" th:if="${!reserva.estaConfirmada()}" th:href="@{/reservas/{id}/comprobante-cancelacion(id=${reserva.id})}" target="_blank"><i class="bi bi-file-earmark-pdf"></i> Comprobante de cancelación</a>
+        <form th:if="${puedeCancelar}" th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}" method="post"
+              onsubmit="return confirm('¿Cancelar esta reserva?');">
+            <button type="submit" class="btn btn-outline-danger"><i class="bi bi-x-circle"></i> Cancelar reserva</button>
+        </form>
+    </div>
+    <p class="text-muted mt-3" th:if="${reserva.estaConfirmada() and !puedeCancelar}">
+        Ya no se puede cancelar: faltan menos de 24 horas para el inicio.</p>
+</main>
+</body>
+</html>

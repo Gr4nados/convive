@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Mis unidades')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Mis unidades</h1>
+            <p class="subtitulo">Las unidades con las que tienes un vínculo vigente.</p>
+        </div>
+    </div>
+    <div class="card"><div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Torre</th><th>Número</th><th class="text-end">Coeficiente (%)</th><th>Mi vínculo</th><th>Desde</th></tr></thead>
+            <tbody>
+            <tr th:each="v : ${vinculos}">
+                <td class="fw-medium" th:text="${v.unidad.torre}">1</td>
+                <td class="fw-medium" th:text="${v.unidad.numero}">101</td>
+                <td class="text-end cifra" th:text="${#numbers.formatDecimal(v.unidad.coeficiente, 1, 'POINT', 4, 'COMMA')}">1,2500</td>
+                <td><span class="estado info" th:text="${v.tipo.etiqueta}">Propietario</span></td>
+                <td th:text="${#temporals.format(v.desde, 'dd/MM/yyyy')}">01/01/2026</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(vinculos)}"><td colspan="5">
+                <div class="vacio"><i class="bi bi-house-door"></i>Todavía no tienes unidades asociadas. Pídele al Administrador que te vincule a una.</div>
+            </td></tr>
+            </tbody>
+        </table>
+    </div></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Estado de cuenta')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Estado de cuenta</h1>
+            <p class="subtitulo">Cuotas, pagos y saldo de las unidades de las que eres propietario.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card mb-4" th:each="c : ${cuentas}">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span th:text="'Torre ' + ${c.unidad.torre} + ' · ' + ${c.unidad.numero}">Unidad</span>
+            <span class="estado" th:classappend="${c.saldo.signum() == 0} ? 'ok' : 'aviso'"
+                  th:text="${c.saldo.signum() == 0} ? 'Al día' : 'Saldo ' + ${fmt.pesos(c.saldo)}"></span>
+        </div>
+        <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Mes</th><th class="text-end">Valor</th><th class="text-end">Saldo</th><th>Vence</th><th>Estado</th></tr></thead>
+            <tbody>
+            <tr th:each="q : ${c.cuotas}">
+                <td th:text="${fmt.mes(q.periodo)}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(q.valor)}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(q.saldo)}"></td>
+                <td th:text="${fmt.fecha(q.vence)}"></td>
+                <td><span class="estado ok" th:if="${q.estaPagada()}">Pagada</span>
+                    <span class="estado peligro" th:if="${q.estaVencida(hoy)}">Vencida</span>
+                    <span class="estado aviso" th:if="${!q.estaPagada() and !q.estaVencida(hoy)}">Pendiente</span></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(c.cuotas)}"><td colspan="5"><div class="vacio"><i class="bi bi-receipt"></i>Aún no tienes cuotas generadas.</div></td></tr>
+            </tbody>
+        </table></div>
+        <div class="card-header border-top" th:if="${!#lists.isEmpty(c.pagos)}">Pagos</div>
+        <table class="table align-middle mb-0" th:if="${!#lists.isEmpty(c.pagos)}">
+            <tbody>
+            <tr th:each="p : ${c.pagos}">
+                <td class="fw-medium" th:text="'Recibo ' + ${p.reciboTexto}"></td>
+                <td th:text="${fmt.fechaHora(p.fecha)}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(p.valor)}"></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/mi-cuenta/recibos/{id}(id=${p.id})}" target="_blank"><i class="bi bi-file-earmark-pdf"></i> PDF</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card" th:if="${#lists.isEmpty(cuentas)}"><div class="vacio"><i class="bi bi-house-door"></i>No eres propietario de ninguna unidad vigente.</div></div>
+</main>
+</body>
+</html>

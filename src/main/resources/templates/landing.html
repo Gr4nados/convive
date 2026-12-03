@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Administración de propiedad horizontal')}"></head>
+<body>
+<link rel="stylesheet" th:href="@{/css/landing.css}">
+
+<header class="lp-nav">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+        <a class="marca" th:href="@{/}"><span class="marca-logo"><i class="bi bi-building"></i></span><span>Convive</span></a>
+        <nav class="d-none d-md-flex gap-4 align-items-center">
+            <a class="text-decoration-none text-body-secondary" href="#funciones">Funciones</a>
+            <a class="text-decoration-none text-body-secondary" href="#roles">Roles</a>
+            <a class="text-decoration-none text-body-secondary" href="#como">Cómo funciona</a>
+        </nav>
+        <a class="btn btn-primary" th:href="@{/login}"><i class="bi bi-box-arrow-in-right"></i> Ingresar</a>
+    </div>
+</header>
+
+<section class="lp-hero">
+    <div class="container">
+        <h1>La administración de tu conjunto, en un solo lugar.</h1>
+        <p class="lead mt-3 mb-4">Cuotas, mora, pagos con recibo, reservas, visitantes, paquetes y más, para conjuntos residenciales y edificios en propiedad horizontal.</p>
+        <a class="btn btn-light btn-lg me-2" th:href="@{/login}">Ingresar al sistema</a>
+        <a class="btn btn-outline-light btn-lg" href="#funciones">Ver funciones</a>
+    </div>
+</section>
+
+<section class="lp-seccion" id="funciones">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>Todo lo que necesita la administración</h2>
+            <p class="text-muted">Lo que ya funciona en Convive.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-receipt"></i></div>
+                <h3>Cuotas según el coeficiente</h3>
+                <p>Cada mes se calcula la cuota de cada unidad a partir del presupuesto y su coeficiente de copropiedad.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-cash-coin"></i></div>
+                <h3>Pagos con recibo en PDF</h3>
+                <p>Cada pago se aplica en orden y genera un recibo con número consecutivo único.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-wallet2"></i></div>
+                <h3>Estado de cuenta</h3>
+                <p>Cada propietario consulta cuánto debe, qué ha pagado y descarga sus recibos.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-calendar-check"></i></div>
+                <h3>Reservas sin cruces</h3>
+                <p>Salón social, gimnasio y zona BBQ con horarios libres a la vista y comprobante de cada reserva.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-diagram-3"></i></div>
+                <h3>Unidades y vínculos</h3>
+                <p>Torres, apartamentos, propietarios y residentes, con la regla de que la suma de coeficientes no pase del 100 %.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-shield-check"></i></div>
+                <h3>Seguro y auditable</h3>
+                <p>Cada rol ve solo lo suyo, el ingreso se bloquea tras intentos fallidos y lo sensible queda registrado.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-hourglass-split"></i></div>
+                <h3>Mora automática y condonación</h3>
+                <p>El interés se calcula solo cada noche con una tasa configurable, y el Consejo puede perdonarlo dejando constancia.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-qr-code"></i></div>
+                <h3>Visitantes con código QR</h3>
+                <p>El residente autoriza a su visitante y portería valida el pase, que sirve una sola vez en su fecha.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-box-seam"></i></div>
+                <h3>Paquetes con aviso por correo</h3>
+                <p>Portería registra cada paquete, avisa a los residentes y deja constancia de quién lo recibió.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-chat-left-text"></i></div>
+                <h3>PQRS con seguimiento</h3>
+                <p>Peticiones, quejas, reclamos y sugerencias con número consecutivo y respuesta de la administración.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-bar-chart-line"></i></div>
+                <h3>Cartera por antigüedad</h3>
+                <p>Lo que se debe por unidad, separado en 0 a 30, 31 a 60 y más de 60 días.</p>
+            </div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-tarjeta">
+                <div class="lp-icono"><i class="bi bi-journal-text"></i></div>
+                <h3>Bitácora para el revisor fiscal</h3>
+                <p>Consulta con filtros de todo lo importante que pasa en el sistema, sin poder modificarlo.</p>
+            </div></div>
+        </div>
+    </div>
+</section>
+
+<section class="lp-seccion bg-white lp-roles" id="roles">
+    <div class="container text-center">
+        <h2>Siete roles, cada uno con lo suyo</h2>
+        <p class="text-muted mb-4">Cada persona entra con su cuenta y ve únicamente las opciones que le corresponden.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge">Administrador</span><span class="badge">Contador</span><span class="badge">Propietario</span>
+            <span class="badge">Residente</span><span class="badge">Vigilante</span><span class="badge">Miembro del Consejo</span>
+            <span class="badge">Revisor fiscal</span>
+        </div>
+    </div>
+</section>
+
+<section class="lp-seccion" id="como">
+    <div class="container">
+        <h2 class="text-center mb-5">Cómo funciona</h2>
+        <div class="row g-4">
+            <div class="col-md-4 lp-paso"><div class="num">1</div><h3 class="h6">El Administrador configura</h3><p class="text-muted small">Registra usuarios, unidades, propietarios y zonas comunes.</p></div>
+            <div class="col-md-4 lp-paso"><div class="num">2</div><h3 class="h6">El Contador cobra</h3><p class="text-muted small">Genera las cuotas del mes y registra cada pago con su recibo.</p></div>
+            <div class="col-md-4 lp-paso"><div class="num">3</div><h3 class="h6">Los vecinos consultan y reservan</h3><p class="text-muted small">Ven su estado de cuenta y reservan zonas comunes.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <div class="container">
+        <div class="lp-cta">
+            <h2 class="h3">¿Listo para ingresar?</h2>
+            <p>Entra con tu correo y tu contraseña.</p>
+            <a class="btn btn-primary btn-lg" th:href="@{/login}">Iniciar sesión</a>
+        </div>
+    </div>
+</section>
+
+<footer class="lp-pie text-center">
+    Convive · Proyecto de Programación en Java · Unidades Tecnológicas de Santander (UTS) · Datos ficticios
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>

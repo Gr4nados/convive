@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Nueva reserva')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido contenido-estrecho">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/reservas}"><i class="bi bi-arrow-left"></i> Reservas</a></div>
+            <h1>Nueva reserva</h1>
+            <p class="subtitulo">Elige la zona, la unidad y el horario. La zona se reserva completa.</p>
+        </div>
+    </div>
+    <form th:object="${reservaForm}" th:action="@{/reservas}" method="post" class="card formulario">
+        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}">
+            <div th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="zonaId">Zona común</label>
+            <select class="form-select" id="zonaId" th:field="*{zonaId}" th:errorclass="is-invalid">
+                <option value="">Elige una zona</option>
+                <option th:each="z : ${zonas}" th:value="${z.id}"
+                        th:text="${z.nombre} + ' (' + ${fmt.hora(z.horaApertura)} + ' - ' + ${fmt.hora(z.horaCierre)} + ', máx. ' + ${z.duracionMaximaMin} + ' min)'"></option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{zonaId}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="unidadId">Unidad</label>
+            <select class="form-select" id="unidadId" th:field="*{unidadId}" th:errorclass="is-invalid">
+                <option value="">Elige una unidad</option>
+                <option th:each="u : ${unidades}" th:value="${u.id}" th:text="'Torre ' + ${u.torre} + ' · ' + ${u.numero}"></option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{unidadId}"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label" for="fecha">Fecha</label>
+                <input type="date" class="form-control" id="fecha" th:field="*{fecha}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{fecha}"></div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label" for="horaInicio">Hora de inicio</label>
+                <input type="time" class="form-control" id="horaInicio" th:field="*{horaInicio}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{horaInicio}"></div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label" for="horaFin">Hora de fin</label>
+                <input type="time" class="form-control" id="horaFin" th:field="*{horaFin}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{horaFin}"></div>
+            </div>
+        </div>
+        <div class="alert alert-info" th:if="${libres != null}">
+            <i class="bi bi-clock"></i>
+            <span>
+                <strong>Horarios libres ese día:</strong>
+                <span th:if="${#lists.isEmpty(libres)}"> ninguno.</span>
+                <span class="franja" th:each="f : ${libres}" th:text="${fmt.hora(f.desde)} + ' - ' + ${fmt.hora(f.hasta)}"></span>
+            </span>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Reservar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/reservas}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

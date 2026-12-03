@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Portería')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Portería</h1>
+            <p class="subtitulo">Escanea el QR del visitante: el lector escribe el código en el campo y confirma con Enter.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <form th:action="@{/porteria/verificar}" method="post" class="card formulario mb-4">
+        <label class="form-label" for="codigo">Código del pase</label>
+        <div class="input-group">
+            <input class="form-control" id="codigo" name="codigo" autofocus autocomplete="off" required>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-box-arrow-in-right"></i> Registrar ingreso</button>
+        </div>
+    </form>
+    <div class="card"><div class="card-header">Visitas de hoy</div><div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Visitante</th><th>Unidad</th><th>Estado</th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${pases}">
+                <td class="fw-medium" th:text="${p.visitante}"></td>
+                <td th:text="'Torre ' + ${p.unidad.torre} + ' · ' + ${p.unidad.numero}"></td>
+                <td><span class="estado ok" th:if="${p.estaUsado()}" th:text="'Ingresó ' + ${fmt.fechaHora(p.ingresoEn)}"></span>
+                    <span class="estado aviso" th:unless="${p.estaUsado()}">Esperado</span></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(pases)}"><td colspan="3"><div class="vacio"><i class="bi bi-door-open"></i>No hay visitas autorizadas para hoy.</div></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+</main>
+</body>
+</html>

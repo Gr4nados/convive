@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Iniciar sesión')}"></head>
+<body>
+<div class="login">
+    <section class="login-marca" aria-hidden="true">
+        <a class="marca text-white" href="#"><span class="marca-logo"><i class="bi bi-building"></i></span><span>Convive</span></a>
+        <div>
+            <h2>La administración de tu conjunto, en un solo lugar.</h2>
+            <ul>
+                <li><i class="bi bi-receipt"></i><span>Cuotas, pagos y recibos al día, sin hojas de cálculo.</span></li>
+                <li><i class="bi bi-calendar-check"></i><span>Reservas de zonas comunes sin cruces de horario.</span></li>
+                <li><i class="bi bi-shield-check"></i><span>Cada rol ve solo lo que le corresponde y todo queda auditado.</span></li>
+            </ul>
+        </div>
+        <small class="text-white-50">Programación en Java · UTS</small>
+    </section>
+    <section class="login-formulario">
+        <div class="caja">
+            <a class="marca mb-4 d-lg-none" href="#"><span class="marca-logo"><i class="bi bi-building"></i></span><span>Convive</span></a>
+            <h1 class="h3 mb-1">Bienvenido</h1>
+            <p class="text-muted mb-4">Ingresa con tu correo y tu contraseña.</p>
+            <!-- RF-02: el mensaje no dice si fallo el correo o la contrasena -->
+            <div class="alert alert-danger" role="alert" th:if="${param.error}">
+                <i class="bi bi-exclamation-triangle-fill"></i><span>Correo o contraseña incorrectos.</span>
+            </div>
+            <div class="alert alert-warning" role="alert" th:if="${param.bloqueado}">
+                <i class="bi bi-lock-fill"></i>
+                <span><strong>Cuenta bloqueada.</strong> Superaste el límite de 5 intentos fallidos. Inténtalo de nuevo en 15 minutos o pídele al administrador que la desbloquee.</span>
+            </div>
+            <div class="alert alert-info" role="status" th:if="${param.salio}">
+                <i class="bi bi-info-circle-fill"></i><span>Cerraste sesión correctamente.</span>
+            </div>
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Correo</label>
+                    <input type="email" class="form-control" id="username" name="username"
+                           autocomplete="username" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="password" name="password"
+                           autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2">Ingresar</button>
+            </form>
+        </div>
+    </section>
+</div>
+</body>
+</html>

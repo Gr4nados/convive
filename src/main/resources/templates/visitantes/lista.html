@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Visitantes')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Visitantes</h1>
+            <p class="subtitulo">Autoriza a quien te visita y comparte su código QR. Cada pase sirve una sola vez, el día indicado.</p>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="mb-3" th:if="${puedeAutorizar}"><a class="btn btn-primary" th:href="@{/visitantes/nuevo}"><i class="bi bi-plus-lg"></i> Autorizar visitante</a></div>
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Visitante</th><th>Unidad</th><th>Fecha</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${pases}">
+                <td class="fw-medium" th:text="${p.visitante}"></td>
+                <td th:text="'Torre ' + ${p.unidad.torre} + ' · ' + ${p.unidad.numero}"></td>
+                <td th:text="${fmt.fecha(p.fechaVisita)}"></td>
+                <td><span class="estado ok" th:if="${p.estaUsado()}">Ingresó</span>
+                    <span class="estado peligro" th:if="${!p.estaUsado() and p.fechaVisita.isBefore(hoy)}">Vencido</span>
+                    <span class="estado info" th:if="${!p.estaUsado() and !p.fechaVisita.isBefore(hoy)}">Vigente</span></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/visitantes/{id}(id=${p.id})}">Ver QR</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(pases)}"><td colspan="5"><div class="vacio"><i class="bi bi-qr-code"></i>Aún no has autorizado visitantes.</div></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+</main>
+</body>
+</html>

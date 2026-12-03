@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Cartera')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido">
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Reporte de cartera</h1>
+            <p class="subtitulo">Lo que se debe por unidad, según los días transcurridos desde el vencimiento de cada cuota. Incluye intereses.</p>
+        </div>
+    </div>
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Unidad</th><th class="text-end">0 a 30 días</th><th class="text-end">31 a 60 días</th><th class="text-end">Más de 60 días</th><th class="text-end">Total</th></tr></thead>
+            <tbody>
+            <tr th:each="f : ${filas}">
+                <td class="fw-medium" th:text="'Torre ' + ${f.unidad.torre} + ' · ' + ${f.unidad.numero}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(f.hasta30)}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(f.de31a60)}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(f.masDe60)}"></td>
+                <td class="text-end cifra fw-medium" th:text="${fmt.pesos(f.total)}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(filas)}"><td colspan="5"><div class="vacio"><i class="bi bi-emoji-smile"></i>No hay cartera pendiente.</div></td></tr>
+            </tbody>
+            <tfoot th:if="${!#lists.isEmpty(filas)}"><tr class="fw-bold">
+                <td>Total</td>
+                <td class="text-end cifra" th:text="${fmt.pesos(total.hasta30)}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(total.de31a60)}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(total.masDe60)}"></td>
+                <td class="text-end cifra" th:text="${fmt.pesos(total.total)}"></td>
+            </tr></tfoot>
+        </table></div>
+    </div>
+</main>
+</body>
+</html>

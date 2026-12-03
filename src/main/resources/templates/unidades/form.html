@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: cabecera('Unidad')}"></head>
+<body class="con-menu">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenido contenido-estrecho">
+    <div class="encabezado-pagina">
+        <div>
+            <div class="migas"><a th:href="@{/unidades}"><i class="bi bi-arrow-left"></i> Unidades</a></div>
+            <h1 th:text="${unidadId == null} ? 'Nueva unidad' : 'Editar unidad'">Unidad</h1>
+            <p class="subtitulo">Torre, número y coeficiente de copropiedad.</p>
+        </div>
+    </div>
+    <form th:object="${unidadForm}"
+          th:action="${unidadId == null} ? @{/unidades} : @{/unidades/{id}(id=${unidadId})}" method="post"
+          class="card formulario">
+        <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <div th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="torre">Torre</label>
+                <input class="form-control" id="torre" th:field="*{torre}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{torre}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="numero">Número</label>
+                <input class="form-control" id="numero" th:field="*{numero}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{numero}"></div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="coeficiente">Coeficiente de copropiedad (%)</label>
+            <input class="form-control" id="coeficiente" th:field="*{coeficiente}" th:errorclass="is-invalid"
+                   inputmode="decimal" placeholder="1.2500">
+            <div class="invalid-feedback" th:errors="*{coeficiente}"></div>
+            <div class="form-text">Porcentaje con hasta 4 decimales y punto decimal. La suma de todas las unidades no puede superar el 100 %.</div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Guardar</button>
+            <a class="btn btn-outline-secondary"
+               th:href="${unidadId == null} ? @{/unidades} : @{/unidades/{id}(id=${unidadId})}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
