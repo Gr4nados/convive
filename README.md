@@ -11,6 +11,7 @@ y Lewing Santiago Mendez Trillos con Scrum y Desarrollo Dirigido por Especificac
 | [Manual de usuario](docs/manual-de-usuario.md) | Cómo usar Convive con cada uno de los 7 roles |
 | [Documentación técnica](docs/arquitectura.md) | Arquitectura, módulos, seguridad, permisos por rol, modelo de datos y configuración |
 | [Matriz de trazabilidad](docs/trazabilidad.md) | Cada requisito con su historia, su implementación y sus pruebas |
+| [Documentación en Word](docs/Convive_Documentacion.docx) | Las tres partes anteriores en un solo documento con formato APA (portada, tabla de contenido y tablas numeradas) |
 | [Constitución](docs/constitucion.md) | Reglas del proyecto y tecnología permitida |
 | Especificación | [Sprint 1](docs/spec-sprint-1.md) · [Sprint 2](docs/spec-sprint-2.md) · [Sprint 3](docs/spec-sprint-3.md) |
 | [Plan de trabajo](docs/Convive_Plan_de_trabajo.docx) | Plan Scrum + SDD de los tres sprints (Word) |
